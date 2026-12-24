@@ -1,0 +1,10 @@
+work/
+build/
+.tmp/
+*.aux
+*.log
+__pycache__/
+.env
+/local-literature/
+
+/.lake/

@@ -1,0 +1,107 @@
+# Formalization of the published manuscript; registry verification pending.
+version: "v0.4"
+project:
+  name: "Maximal Lyapunov exponents of structurally aligned switched DAEs"
+  description: >-
+    For finitely many real consistency projectors and supported flow matrices,
+    the time between successive switches may be arbitrarily short. As the
+    common relaxation time goes to zero, the maximal Lyapunov exponent
+    converges to the supremum of periodic DAE rates, also the largest DAE
+    exponent on the irreducible real quotients of a common invariant flag.
+    The full DAE exponent is positive infinity exactly when projection
+    products are unbounded. The periodic supremum is positive infinity
+    exactly when such unboundedness occurs on at least one irreducible
+    quotient. Equality fails precisely when only the full-space test detects
+    unboundedness. Zero projectors throughout give minus infinity. A finite
+    periodic exponent gives a uniform polynomial times exponential bound and
+    a linear upper correction in the relaxation time. At each positive
+    time the worst norms converge, including infinite limits. Along every
+    prescribed sequence of vanishing positive perturbations, varying the
+    horizons tending to infinity gives precisely the closed interval from
+    the periodic exponent to the full DAE exponent.
+  authors: ["Haibo Lu"]
+  responsible_maintainers: ["Haibo Lu"]
+  license: "Apache-2.0"
+classification:
+  arxiv: ["math.OC"]
+  msc2020: ["93C30", "34A09", "34D08"]
+sources:
+  - title: "Maximal Lyapunov exponents of switched differential-algebraic equations under structurally aligned singular perturbations"
+    authors: ["Haibo Lu"]
+    type: paper
+    id: "10.5281/zenodo.25581863"
+    location: "https://github.com/h-lu/structurally-aligned-switched-dae-public/blob/be4430fb5697ce3e044b2751603ec883cb38731c/paper.pdf"
+    relationship: formalizes
+    note: >-
+      Theorems 1.2 and 1.3 on pages 3 and 4 with Definition 1.1 and (1.1)–(1.5).
+      Release v1.0.0 per its CITATION.cff. The PDF and TeX in the cited Git
+      tree are identified by the external file fingerprints in PAPER-SHA256.md. The paper supplies the results
+      and proof strategy. See audit/CROSSWALK.md for alternative arguments.
+related_formalizations:
+  - id: "https://github.com/h-lu/minimum-dwell-time-periodic-stability/tree/7e34a9eaf959c6ce9473a2ae298395de5df57d5d"
+    relationship: other
+    note: "Compared switching semantics. That project imposes a dwell constraint."
+  - id: "https://github.com/h-lu/stlc3-switching-complexity/tree/9eed62edaeeb9de03ee0e93e5970fe35180b5a55/formal"
+    relationship: other
+    note: "Compared finite signal descriptions for local controllability."
+  - id: "https://github.com/h-lu/fixed-input-global-controllability/tree/4da835f06ec20d591ab4b26faed5f6fe6e4b9e56"
+    relationship: other
+    note: "Reference for a self-contained Challenge and separate proof library."
+  - id: "https://github.com/h-lu/critical-excitation-ratio/tree/dd34b02e2d04562e4ffd3533f6e05c8dc10ea468"
+    relationship: other
+    note: "Reused the Lean and Mathlib pins and local dependency cache. No proof dependency."
+  - id: "https://github.com/Mrc-Smn/QWF_lean"
+    relationship: other
+    note: "Related single-pencil normal form upstream of (1.1). No dependency."
+automation:
+  methods:
+    - method: agent
+      framework: "OpenAI Codex"
+      models: ["GPT-6.3 Astra"]
+      tool_setup: >-
+        Codex wrote the declarations, proofs, alternative arguments and tests,
+        and ran Lean 4.36.0, pinned Mathlib, Lake Comparator and con-ron.
+  notes: >-
+    Haibo Lu is the author of the source paper and responsible maintainer.
+    Publication of this dedicated Lean-only repository and Apache-2.0
+    licensing of its original code, build configuration and documentation
+    have been authorized. The separate manuscript remains CC BY 4.0. No independent human review or priority claim is asserted.
+review:
+  status: "self-assessed"
+  notes: >-
+    The producing agent checked the hypotheses, definitions, endpoints and
+    quantifiers against the manuscript and ran local mechanical checks.
+    Both exact declarations passed official mechanical verification in a
+    prior snapshot. Registry editorial review requested a licence-consistent
+    snapshot, so the manuscript and reproduction archive were removed from
+    this dedicated repository without changing the Lean sources. Preflight
+    and review of this new repository, and registration, are pending.
+alignment:
+  statements:
+    - source: "Theorem 1.2, (1.6)–(1.8), including the failure criterion and zero case"
+      lean: "SwitchedDAE.theorem_1_2"
+      module: "Solution"
+      status: "proved"
+      note: >-
+        In any nonzero finite-dimensional real normed space, for a finite
+        nonempty family satisfying P² = P and PD = DP = D. The theorem
+        proves flag existence, irreducibility, attainment of the maximum,
+        both product boundedness criteria and the exact singular limit.
+        It also proves the converse at minus infinity.
+    - source: "Theorem 1.3, (1.9), exponent bound, fixed-time convergence and (1.10)"
+      lean: "SwitchedDAE.theorem_1_3"
+      module: "Solution"
+      status: "proved"
+      note: >-
+        The same C works for all admissible flags and all 0 < ε ≤ 1, t > 0.
+        Only the estimate requires finite β. The joint limit equality uses
+        all terms of each prescribed sequence. Neither endpoint is deleted.
+  scope: >-
+    Projector formulation (1.1)–(1.3) with the common rate 1/ε and all
+    finite positive-duration words. Other results, such as pencil reduction,
+    unequal rates and convex-hull Hausdorff convergence, are outside scope.
+    Both proofs depend only on propext, Classical.choice and Quot.sound.
+  known_gaps: >-
+    No known omission in either requested statement. Local checks ran without
+    the inner bubblewrap sandbox; the unchanged sources passed the official preflight in the earlier snapshot;
+    this snapshot requires separate verification.
